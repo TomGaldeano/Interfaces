@@ -9,7 +9,11 @@ boton.addEventListener("click", cambiarTexto);
 raton.addEventListener("mouseover", cambiarColor);
 
 function cambiarTexto() {
-  texto.textContent = "Texto cambiado";
+  if (texto.textContent == "Hola Mundo"){
+    texto.textContent="Hello World"
+  }else{
+    texto.textContent="Hola Mundo"
+  }
 }
 
 function cambiarColor() {

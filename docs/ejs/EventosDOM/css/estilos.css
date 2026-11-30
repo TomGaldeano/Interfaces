@@ -14,10 +14,6 @@ summary {
   color: blue;
 }
 
-summary:hover {
-  color: red;
-}
-
 nav {
   display: none;
 }
@@ -30,16 +26,4 @@ nav.abierto {
 
 #raton {
   transition: color 0.2s;
-}
-
-@media (min-width: 768px) {
-  nav {
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
-  }
-
-  .btn-hamburguesa {
-    display: none;
-  }
 }
