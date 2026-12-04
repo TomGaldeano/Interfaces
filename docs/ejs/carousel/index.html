@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi página web</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h2>MiWeb</h2>
+
+    <nav>
+      <button class="tab active" data-tab="inicio">Inicio</button>
+      <button class="tab" data-tab="galeria">Galería</button>
+      <button class="tab" data-tab="servicios">Servicios</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="page active">
+
+      <div class="carousel">
+        <div class="track">
+          <div class="slide"><img src="../../recursos/img/happy_potato_02.png"></div>
+          <div class="slide"><img src="../../recursos/img/happy_potato_03.png"></div>
+          <div class="slide"><img src="../../recursos/img/happy_potato_04.png"></div>
+        </div>
+
+        <button id="prev" class="arrow">❮</button>
+        <button id="next" class="arrow">❯</button>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <section id="galeria" class="page">
+      <h1>Galería</h1>
+        <div class="gallery"><img src="../../recursos/img/happy_potato_02.png"></div>
+        <div class="gallery"><img src="../../recursos/img/happy_potato_03.png"></div>
+        <div class="gallery"><img src="../../recursos/img/happy_potato_04.png"></div>
+    </section>
+
+    <section id="servicios" class="page">
+      <h1>Servicios</h1>
+      <p>Descubre todos nuestros servicios.</p>
+    </section>
+
+  </main>
+</body>
+</html>
