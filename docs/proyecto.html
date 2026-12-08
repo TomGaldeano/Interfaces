@@ -10,6 +10,7 @@
   <link href="css/estilos.css" rel="stylesheet" />
   <link href="css/cargador.css" rel="stylesheet"/>
   <script src="js/patata_tracker.js" defer></script>
+  <script src="ejs/carousel/js/app.js" defer></script>
 
 </head>
 <body>
@@ -18,6 +19,7 @@
     <nav class="navegacion-patata">
       <a class="marca-patata" href="#inicio">Patata HQ</a>
       <div class="enlaces-navegacion">
+        <a class="enlace-navegacion" href="./atribucion.html">Atribuciones</a>
         <a class="enlace-navegacion" href="https://www.google.com/maps/search/supermercados+cerca+de+m%C3%AD" target="_blank" rel="noopener">Mapa</a>
         <a class="enlace-navegacion" href="login.html">Iniciar sesión</a>
         <a class="enlace-navegacion enlace-registro" id="registro" href="register.html">Registrarse</a>
@@ -52,6 +54,38 @@
         </div>
       </div>
     </section>
+    <section id="carrusel-patatas" class="carrusel-patatas" aria-label="Galería de patatas">
+      <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Imágenes de patatas">
+        <div class="track">
+          <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+            <img src="recursos/img/happy_potato_02.png" alt="Patata ilustrada">
+          </div>
+          <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
+            <img src="recursos/img/happy_potato_03.png" alt="Otra patata ilustrada">
+          </div>
+          <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
+            <img src="recursos/img/happy_potato_04.png" alt="Una tercera patata ilustrada">
+          </div>
+        </div>
+        <button type="button" id="prev" class="arrow" aria-label="Diapositiva anterior">&#10094;</button>
+        <button type="button" id="next" class="arrow" aria-label="Diapositiva siguiente">&#10095;</button>
+        <div class="dots" role="group" aria-label="Seleccionar diapositiva"></div>
+      </div>
+    </section>
+    <section id="seccion-guardadas" class="seccion-guardadas" aria-labelledby="titulo-guardadas">
+      <p class="texto-seccion">Tus tiendas guardadas</p>
+      <h2 class="titulo-seccion" id="titulo-guardadas">Favoritos</h2>
+      <div class="control-orden-tiendas">
+        <label for="orden-guardadas">Ordenar tiendas por</label>
+        <select id="orden-guardadas">
+          <option value="name">Nombre</option>
+          <option value="distance">Distancia</option>
+          <option value="type">Tipo de tienda</option>
+        </select>
+      </div>
+      <ul id="tiendas-guardadas" class="lista-tiendas"></ul>
+    </section>
+
     <section aria-labelledby="titulo-cercanas">
       <p class="texto-seccion">Compra en persona</p>
       <h2 class="titulo-seccion" id="titulo-cercanas">Supermercados y tiendas de comestibles cercanos</h2>
@@ -67,23 +101,6 @@
         <li class="loader"></li>
       </ul>
     </section>
-
-    <section id="seccion-guardadas" class="seccion-guardadas" aria-labelledby="titulo-guardadas">
-      <hr class="separador-seccion" />
-      <p class="texto-seccion">Tus tiendas guardadas</p>
-      <h2 class="titulo-seccion" id="titulo-guardadas">Favoritos</h2>
-      <div class="control-orden-tiendas">
-        <label for="orden-guardadas">Ordenar tiendas por</label>
-        <select id="orden-guardadas">
-          <option value="name">Nombre</option>
-          <option value="distance">Distancia</option>
-          <option value="type">Tipo de tienda</option>
-        </select>
-      </div>
-      <ul id="tiendas-guardadas" class="lista-tiendas"></ul>
-    </section>
-
-    <hr class="separador-seccion" />
 
     <section id="seccion-online" class="panel-seguimiento" aria-labelledby="titulo-online">
       <p class="texto-seccion">Compra online</p>
@@ -115,7 +132,6 @@
     </section>
   </main>
   <footer>
-     <p><a href="./atribucion.html">Atribucion</a></p>
      <div>
       <!-- X / Twitter -->
       <a href="#" aria-label="X (formerly Twitter)">

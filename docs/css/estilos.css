@@ -112,6 +112,38 @@ a:hover {
     margin: 0 auto;
 }
 
+.pagina-atribuciones {
+    width: min(100% - 2rem, 1140px);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.pagina-atribuciones section + section {
+    margin-top: 2rem;
+}
+
+.pagina-atribuciones h2 {
+    margin: 0 0 0.75rem;
+    color: var(--grisOscuro);
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 1.5rem;
+}
+
+.pagina-atribuciones ul {
+    padding-left: 1.25rem;
+    line-height: 1.8;
+}
+
+.pagina-atribuciones a {
+    color: var(--azulClaro);
+    text-underline-offset: 0.15em;
+}
+
+.pagina-atribuciones a:hover,
+.pagina-atribuciones a:focus-visible {
+    color: var(--verdeOscuro);
+}
+
 .portada h1 {
     margin: 0 0 0.3rem;
     color: var(--white);
@@ -149,22 +181,126 @@ button {
 }
 
 main.contenedor {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    grid-template-columns: minmax(1rem, 1fr) repeat(2, minmax(0, 570px)) minmax(1rem, 1fr);
+    gap: 2rem;
+    align-items: start;
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
 }
 
+.multimedia,
+.panel-seguimiento {
+    grid-column: 2 / 4;
+}
+
+.carrusel-patatas {
+    grid-column: 2 / 4;
+    min-width: 0;
+}
+
+main.contenedor > section[aria-labelledby="titulo-cercanas"] {
+    grid-column: 2 / 4;
+}
+
+#seccion-guardadas {
+    grid-column: 2 / 4;
+}
+
 .multimedia {
-    margin-bottom: 2rem;
+    margin-bottom: 0;
     text-align: center;
 }
 
 .multimedia-rejilla {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
 }
 
 .multimedia-tarjeta {
     min-width: 0;
+}
+
+#carrusel-patatas .carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+#carrusel-patatas .track {
+    display: flex;
+    transition: transform 0.45s ease;
+}
+
+#carrusel-patatas .slide {
+    display: flex;
+    flex: 0 0 100%;
+    min-width: 0;
+    height: clamp(220px, 35vw, 360px);
+    align-items: center;
+    justify-content: center;
+    background: var(--grisOscuro);
+}
+
+#carrusel-patatas .slide:nth-child(2) {
+    background: var(--azulClaro);
+}
+
+#carrusel-patatas .slide:nth-child(3) {
+    background: var(--verdeOscuro);
+}
+
+#carrusel-patatas .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#carrusel-patatas .arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.8rem;
+    transform: translateY(-50%);
+    color: var(--grisOscuro);
+    background: var(--white);
+    border: 0;
+    border-radius: 50%;
+}
+
+#carrusel-patatas #prev {
+    left: 0.75rem;
+}
+
+#carrusel-patatas #next {
+    right: 0.75rem;
+}
+
+#carrusel-patatas .dots {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.35));
+}
+
+#carrusel-patatas .dots button {
+    min-height: auto;
+    padding: 0;
+    color: var(--white);
+    background: transparent;
+    border: 0;
+    font-size: 0.75rem;
+    line-height: 1;
 }
 
 .multimedia-titulo {
@@ -266,12 +402,6 @@ select {
   height: 20px;
   flex-shrink: 0;
 }
-.separador-seccion {
-    margin: 2.5rem 0;
-    border: 0;
-    border-top: 2px solid var(--border);
-}
-
 .panel-seguimiento {
     margin-bottom: 1rem;
     padding: 1.6rem;
@@ -405,4 +535,22 @@ footer {
 footer p {
     margin: 0;
     text-align: center;
+}
+
+@media (max-width: 700px) {
+    main.contenedor {
+        grid-template-columns: minmax(1rem, 1fr) minmax(0, 700px) minmax(1rem, 1fr);
+        gap: 1.5rem;
+    }
+
+    .multimedia,
+    .panel-seguimiento,
+    .carrusel-patatas {
+        grid-column: 2;
+    }
+
+    main.contenedor > section[aria-labelledby="titulo-cercanas"],
+    #seccion-guardadas {
+        grid-column: 2;
+    }
 }
