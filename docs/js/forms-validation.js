@@ -109,6 +109,9 @@ if (enlaceForm) {
             url: parsedUrl.href,
         });
         localStorage.setItem("banana_online_links", JSON.stringify(enlaces));
+        if (typeof window.refreshOnlineLinks === "function") {
+            window.refreshOnlineLinks();
+        }
 
         nombreInput.value = "";
         descripcionInput.value = "";
