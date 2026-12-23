@@ -1,3 +1,22 @@
+const ELEMENT_ID_ALIASES = {
+  "search-btn": "boton-buscar",
+  "near-stores": "tiendas-cercanas",
+  "nearby-sort": "orden-cercanas",
+  "saved-stores": "tiendas-guardadas",
+  "saved-sort": "orden-guardadas",
+  "saved-section": "seccion-guardadas",
+  "link-list": "lista-enlaces",
+  "online-link-form": "formulario-enlace-online",
+  "new-label": "nuevo-nombre",
+  "new-desc": "nueva-descripcion",
+  "new-url": "nueva-url",
+  "online-link-status": "estado-enlace-online",
+};
+
+function getAppElement(id) {
+  return document.getElementById(id) || document.getElementById(ELEMENT_ID_ALIASES[id]);
+}
+
 async function getNearbyStores(lat, lon, radiusMeters = 1000) {
   const allowedTypes = ["supermarket", "grocery", "greengrocer"];
   const typeFilter = allowedTypes.join("|"); // no quotes around each type
@@ -84,10 +103,11 @@ class ListRenderer {
   }
 
   clear() {
-    this.container.innerHTML = "";
+    if (this.container) this.container.innerHTML = "";
   }
 
   render(items) {
+    if (!this.container) return;
     this.clear();
     if (!items || items.length === 0) {
       this._showEmpty();
@@ -102,6 +122,7 @@ class ListRenderer {
   }
 
   append(item) {
+    if (!this.container) return;
     const placeholder = this.container.querySelector(".list-empty-state");
     if (placeholder) placeholder.remove();
     const card = this.buildCard(item);
@@ -109,6 +130,7 @@ class ListRenderer {
   }
 
   showStatus(message) {
+    if (!this.container) return;
     this.clear();
     const el = document.createElement("li");
     el.className = "list-status-msg";
@@ -236,7 +258,7 @@ function buildStoreCard(store, { isSaved = false, onSave, onUnsave } = {}) {
   shareButton.textContent = "Compartir";
   shareButton.setAttribute("aria-label", `Compartir ${store.name}`);
   shareButton.addEventListener("click", () => {
-    const status = document.getElementById("online-link-status");
+    const status = getAppElement("online-link-status");
     navigator.clipboard.writeText(
       `Tienda: ${store.name}\nDirección: ${formatAddress(store.address)}\nGoogle Maps: ${mapsUrl || "No disponible"}`
     ).then(() => {
@@ -276,7 +298,7 @@ function buildStoreCard(store, { isSaved = false, onSave, onUnsave } = {}) {
 }
 
 const searchRenderer = new ListRenderer({
-  container: document.getElementById("near-stores"),
+  container: getAppElement("near-stores"),
   buildCard: (store) =>
     buildStoreCard(store, {
       isSaved: false,
@@ -289,7 +311,7 @@ const searchRenderer = new ListRenderer({
 });
 
 const savedRenderer = new ListRenderer({
-  container: document.getElementById("saved-stores"),
+  container: getAppElement("saved-stores"),
   buildCard: (store) =>
     buildStoreCard(store, {
       isSaved: true,
@@ -302,27 +324,27 @@ const savedRenderer = new ListRenderer({
   emptyText: "Todavía no hay tiendas favoritas. Busca tiendas y guárdalas aquí.",
 });
 
-document.getElementById("nearby-sort")?.addEventListener("change", (event) => {
+getAppElement("nearby-sort")?.addEventListener("change", (event) => {
   searchRenderer.render(sortStores(nearbyStores, event.target.value));
 });
 
-document.getElementById("saved-sort")?.addEventListener("change", () => {
+getAppElement("saved-sort")?.addEventListener("change", () => {
   refreshSavedList();
 });
 
 
 function refreshSavedList() {
   const saved = savedStoresManager.getAll();
-  const sortBy = document.getElementById("saved-sort")?.value || "name";
+  const sortBy = getAppElement("saved-sort")?.value || "name";
   savedRenderer.render(sortStores(saved, sortBy));
-  const section = document.getElementById("saved-section");
+  const section = getAppElement("saved-section");
   if (section) {
     section.style.display = saved.length ? "" : "";
   }
 }
 
 function refreshSearchButtons() {
-  const list = document.getElementById("near-stores");
+  const list = getAppElement("near-stores");
   if (!list) return;
   list.querySelectorAll(".store-card").forEach((card) => {
     const id = card.dataset.storeId;
@@ -338,11 +360,11 @@ function refreshSearchButtons() {
 
 function getLocation() {
   if (navigator.geolocation) {
-    document.getElementById("near-stores").setAttribute("aria-busy", "true");
+    getAppElement("near-stores")?.setAttribute("aria-busy", "true");
     searchRenderer.showStatus("Obteniendo tu ubicación…");
     navigator.geolocation.getCurrentPosition(success, error);
   } else {
-    document.getElementById("near-stores").setAttribute("aria-busy", "false");
+    getAppElement("near-stores")?.setAttribute("aria-busy", "false");
     searchRenderer.showStatus("La geolocalización no es compatible con este navegador.");
   }
 }
@@ -352,19 +374,19 @@ function success(position) {
   searchRenderer.showStatus("Buscando tiendas cercanas…");
 
   getNearbyStores(latitude, longitude, 1000).then((stores) => {
-    document.getElementById("near-stores").setAttribute("aria-busy", "false");
+    getAppElement("near-stores")?.setAttribute("aria-busy", "false");
     nearbyStores = stores.map((store) => ({
       ...store,
       distanceKm: calculateDistanceKm(latitude, longitude, store.lat, store.lon),
     }));
     console.log(`Se encontraron ${nearbyStores.length} tiendas`);
-    const sortBy = document.getElementById("nearby-sort")?.value || "distance";
+    const sortBy = getAppElement("nearby-sort")?.value || "distance";
     searchRenderer.render(sortStores(nearbyStores, sortBy));
   });
 }
 
 function error(err) {
-  document.getElementById("near-stores").setAttribute("aria-busy", "false");
+  getAppElement("near-stores")?.setAttribute("aria-busy", "false");
   const messages = {
     1: "Permiso de ubicación denegado. Permite el acceso a la ubicación e inténtalo de nuevo.",
     2: "La información de ubicación no está disponible.",
@@ -373,7 +395,7 @@ function error(err) {
   searchRenderer.showStatus(messages[err.code] || "Se ha producido un error desconocido.");
 }
 
-document.getElementById("search-btn").addEventListener("click", () => {
+getAppElement("search-btn")?.addEventListener("click", () => {
   getLocation();
 });
 
@@ -456,9 +478,9 @@ function buildOnlineLinkRow(link) {
       navigator.share({ title: link.label, text: link.desc, url: link.url }).catch(() => {});
     } else {
       navigator.clipboard.writeText(shareText).then(() => {
-        document.getElementById("online-link-status").textContent = `Enlace de ${link.label} copiado.`;
+        getAppElement("online-link-status").textContent = `Enlace de ${link.label} copiado.`;
       }).catch(() => {
-        document.getElementById("online-link-status").textContent = "No se pudo copiar el enlace. Selecciónalo y cópialo manualmente.";
+        getAppElement("online-link-status").textContent = "No se pudo copiar el enlace. Selecciónalo y cópialo manualmente.";
       });
     }
   });
@@ -466,15 +488,15 @@ function buildOnlineLinkRow(link) {
   removeButton.addEventListener("click", () => {
     onlineLinksManager.remove(link.id);
     refreshOnlineLinks();
-    document.getElementById("online-link-status").textContent = `Se quitó ${link.label} de la lista.`;
-    document.getElementById("new-label").focus();
+    getAppElement("online-link-status").textContent = `Se quitó ${link.label} de la lista.`;
+    getAppElement("new-label")?.focus();
   });
 
   return row;
 }
 
 const onlineLinksRenderer = new ListRenderer({
-  container: document.getElementById("link-list"),
+  container: getAppElement("link-list"),
   buildCard: buildOnlineLinkRow,
   emptyText: "No hay tiendas online guardadas. Añade una a continuación.",
 });
@@ -484,61 +506,7 @@ function refreshOnlineLinks() {
   onlineLinksRenderer.render(links);
 }
 
-document.getElementById("online-link-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const labelInput = document.getElementById("new-label");
-  const descInput = document.getElementById("new-desc");
-  const urlInput = document.getElementById("new-url");
-  const status = document.getElementById("online-link-status");
-
-  const label = labelInput.value.trim();
-  const desc = descInput.value.trim();
-  const url = urlInput.value.trim();
-
-  if (!label || !url) {
-    status.textContent = "Completa el nombre y la URL para añadir el enlace.";
-    return;
-  }
-
-  let parsedUrl;
-  try {
-    parsedUrl = new URL(url);
-  } catch {
-    status.textContent = "Introduce una URL válida, por ejemplo https://ejemplo.com.";
-    urlInput.focus();
-    return;
-  }
-  if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-    status.textContent = "Por seguridad, la URL debe usar http:// o https://.";
-    urlInput.focus();
-    return;
-  }
-  const duplicate = onlineLinksManager.getAll().some((link) => {
-    try {
-      return new URL(link.url).href === parsedUrl.href;
-    } catch {
-      return false;
-    }
-  });
-  if (duplicate) {
-    status.textContent = "Ese enlace ya está en tu lista.";
-    urlInput.focus();
-    return;
-  }
-  const newLink = {
-    id: "user-" + Date.now(),
-    label,
-    desc: desc || url,
-    url: parsedUrl.href,
-  };
-
-  onlineLinksManager.save(newLink);
-  refreshOnlineLinks();
-  labelInput.value = "";
-  descInput.value = "";
-  urlInput.value = "";
-  status.textContent = "Enlace añadido correctamente.";
-});
-
 refreshOnlineLinks();
-searchRenderer.showStatus("Pulsa «Buscar tiendas» para encontrar tiendas cercanas.");
+if (searchRenderer.container) {
+  searchRenderer.showStatus("Pulsa «Buscar tiendas» para encontrar tiendas cercanas.");
+}
