@@ -101,6 +101,72 @@ a:hover {
     background: var(--verdeOscuro);
 }
 
+.menu-hamburguesa {
+    position: relative;
+}
+
+.boton-hamburguesa {
+    display: flex;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.6rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    background: transparent;
+    border: 2px solid var(--white);
+}
+
+.boton-hamburguesa span {
+    width: 1.25rem;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+}
+
+.boton-hamburguesa:hover,
+.boton-hamburguesa:focus-visible,
+.boton-hamburguesa[aria-expanded="true"] {
+    background: var(--azulClaro);
+}
+
+.menu-desplegable {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    display: none;
+    min-width: 10rem;
+    overflow: hidden;
+    background: var(--white);
+    border: 2px solid var(--verdeOscuro);
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.menu-desplegable.menu-abierto {
+    display: block;
+}
+
+.menu-desplegable a {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: var(--grisOscuro);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.menu-desplegable a + a {
+    border-top: 1px solid var(--border);
+}
+
+.menu-desplegable a:hover,
+.menu-desplegable a:focus-visible {
+    color: var(--white);
+    background: var(--azulClaro);
+}
+
 .portada {
     padding: 2rem 0 1.6rem;
     background: var(--azulClaro);
@@ -525,6 +591,18 @@ select {
     font-size: 0.85rem;
 }
 
+.campo-error-formulario {
+    min-height: 1.1rem;
+    margin: 0.25rem 0 0;
+    color: #ffe1dc;
+    font-size: 0.78rem;
+}
+
+.formulario-enlace input[aria-invalid="true"] {
+    border-color: #ffb4a8;
+    background: #4a2925;
+}
+
 footer {
     margin-top: 3rem;
     padding: 1.5rem;
@@ -538,6 +616,28 @@ footer p {
 }
 
 @media (max-width: 700px) {
+    .navegacion-patata {
+        min-height: 64px;
+        flex-wrap: wrap;
+        padding: 0.5rem 0;
+    }
+
+    .enlaces-navegacion {
+        gap: 0.35rem;
+    }
+
+    .enlaces-navegacion .enlace-navegacion {
+        min-height: 2.5rem;
+        padding: 0.45rem 0.55rem;
+        font-size: 0.8rem;
+    }
+
+    .menu-desplegable {
+        position: fixed;
+        top: 64px;
+        right: 1rem;
+    }
+
     main.contenedor {
         grid-template-columns: minmax(1rem, 1fr) minmax(0, 700px) minmax(1rem, 1fr);
         gap: 1.5rem;

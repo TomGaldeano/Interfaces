@@ -10,6 +10,7 @@
   <link href="css/estilos.css" rel="stylesheet">
   <link href="css/cargador.css" rel="stylesheet">
   <script src="js/patata_tracker.js" defer></script>
+  <script src="js/forms-validation.js" defer></script>
   <script src="ejs/carousel/js/app.js" defer></script>
 
 </head>
@@ -19,10 +20,19 @@
     <nav class="navegacion-patata">
       <a class="marca-patata" href="#inicio">Patata HQ</a>
       <div class="enlaces-navegacion">
-        <a class="enlace-navegacion" href="./atribucion.html">Atribuciones</a>
-        <a class="enlace-navegacion" href="https://www.google.com/maps/search/supermercados+cerca+de+m%C3%AD" target="_blank" rel="noopener">Mapa</a>
         <a class="enlace-navegacion" href="login.html">Iniciar sesión</a>
         <a class="enlace-navegacion enlace-registro" id="registro" href="register.html">Registrarse</a>
+        <div class="menu-hamburguesa">
+          <button class="boton-hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="menu-desplegable" id="menu-principal">
+            <a href="https://www.google.com/maps/search/supermercados+cerca+de+m%C3%AD" target="_blank" rel="noopener">Mapa</a>
+            <a href="./atribucion.html">Atribuciones</a>
+          </div>
+        </div>
       </div>
     </nav>
   </header>
@@ -109,7 +119,7 @@
       <div id="lista-enlaces" role="list">
       </div>
 
-      <form class="formulario-enlace" id="formulario-enlace-online">
+      <form class="formulario-enlace" id="formulario-enlace-online" novalidate>
         <h3 class="titulo-formulario">Añade tu propia fuente de patatas</h3>
         <div class="rejilla-formulario">
           <div class="campo-formulario">
@@ -168,6 +178,35 @@
      </div>
      <p>&copy; 2024 Tom Galdeano. Todos los derechos reservados.</p>
   </footer>
+
+  <script>
+    const botonHamburguesa = document.querySelector(".boton-hamburguesa");
+    const menuDesplegable = document.querySelector(".menu-desplegable");
+
+    botonHamburguesa.addEventListener("click", () => {
+      const abierto = botonHamburguesa.getAttribute("aria-expanded") === "true";
+      botonHamburguesa.setAttribute("aria-expanded", String(!abierto));
+      botonHamburguesa.setAttribute("aria-label", abierto ? "Abrir menú" : "Cerrar menú");
+      menuDesplegable.classList.toggle("menu-abierto", !abierto);
+    });
+
+    document.addEventListener("click", (evento) => {
+      if (!evento.target.closest(".menu-hamburguesa")) {
+        botonHamburguesa.setAttribute("aria-expanded", "false");
+        botonHamburguesa.setAttribute("aria-label", "Abrir menú");
+        menuDesplegable.classList.remove("menu-abierto");
+      }
+    });
+
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape") {
+        botonHamburguesa.setAttribute("aria-expanded", "false");
+        botonHamburguesa.setAttribute("aria-label", "Abrir menú");
+        menuDesplegable.classList.remove("menu-abierto");
+        botonHamburguesa.focus();
+      }
+    });
+  </script>
 
 </body>
 </html>

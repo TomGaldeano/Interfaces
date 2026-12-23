@@ -46,9 +46,27 @@ label {
 input {
     width: 100%;
     padding: .8rem;
-    margin-bottom: 1rem;
+    margin-bottom: .35rem;
     border: 1px solid var(--border);
     border-radius: 4px;
+}
+
+input[aria-invalid="true"] {
+    border: 2px solid #b42318;
+    background: #fff5f5;
+}
+
+.campo-error {
+    min-height: 1.1rem;
+    margin: 0 0 .65rem;
+    color: #b42318;
+    font-size: .82rem;
+    text-align: left;
+}
+
+.estado-formulario {
+    min-height: 1.2rem;
+    color: #b42318;
 }
 
 button {
